@@ -1,5 +1,7 @@
 # Model Evaluation: Metrics and Complete Answers
 
+> **Note:** results in this file come from an earlier run or use a different metric than the paper. For the numbers reported in the paper, see [paper/README.md](../../paper/README.md).
+
 > Generated from the repository's saved evaluation JSON. This document does not rerun models or alter scores.
 
 ## Executive verdict

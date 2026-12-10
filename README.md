@@ -630,7 +630,30 @@ This separation preserves auditability and makes the data suitable for later pre
 
 The results reported in the paper (the 50-question Benchmark A and the 100-question Benchmark B) are in `eval/results/accuracy/three_model_50/` and `eval/results/accuracy/four_model_100/`. [paper/README.md](paper/README.md) maps every table and figure to its data file and script.
 
-The sections below describe earlier evaluations kept for reference; they are not used in the paper.
+### Results reported in the paper
+
+Benchmark A: 50 questions, live retrieval from the stored graph (`eval/results/accuracy/three_model_50/`).
+
+| Configuration | Accuracy | Public (30) | KG questions (20) | Recall@20 | Valid citation | Strict grounded |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw 3B (no retrieval) | 27/50 (54%) | 19/30 | 8/20 | – | – | – |
+| 3B + KG | 37/50 (74%) | 17/30 | 20/20 | 35/50 (70%) | 18/50 (36%) | 17/50 (34%) |
+| Cloud gpt-oss-120b | 39/50 (78%) | 26/30 | 13/20 | – | – | – |
+
+Benchmark B: 100 evidence-conditioned questions from SQuAD 2.0, HotpotQA and HaluEval (`eval/results/accuracy/four_model_100/`), scored by concept containment.
+
+| Configuration | Correct (of 100) | Valid citation | Strict grounded | Correct refusals (of 11) |
+|---|---:|---:|---:|---:|
+| Raw 3B (question only) | 11 | – | – | 0 |
+| Cloud gpt-oss-120b (question only) | 22 | – | – | 0 |
+| 3B + evidence | 79 | 0 | 2 | 2 |
+| 3B + evidence + citation adapter | 79 | 87 | 79 | 10 |
+
+Recompute both tables with `python paper/scripts/benchmark_a_stats.py` and `python paper/scripts/score_benchmark_b.py eval/results/accuracy/four_model_100/results.json eval/results/accuracy/four_model_100/test_100.jsonl`.
+
+### Earlier evaluations
+
+The sections below describe earlier evaluations kept for reference; they are not used in the paper and some use different models or metrics.
 
 The repository includes evaluations for:
 
