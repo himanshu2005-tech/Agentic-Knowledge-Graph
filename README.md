@@ -6,11 +6,13 @@
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=111)](https://react.dev/)
 [![Neo4j](https://img.shields.io/badge/Graph-Neo4j-4581C3?logo=neo4j&logoColor=white)](https://neo4j.com/)
-[![Tests](https://img.shields.io/badge/tests-24%20passing-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-35-brightgreen)](#testing)
 
 Agentic Knowledge Graph RAG is designed around a simple principle: **the final local model should not need to know everything; it should receive the right verified context**. The pipeline first searches existing code and knowledge, evaluates whether the evidence is sufficient, expands missing knowledge through a cloud reasoning model and web search when necessary, stores grounded facts with their sources, and finally asks a local 3B model to produce a readable answer.
 
 The project includes a FastAPI backend, a React knowledge console, file-backed and Neo4j storage, human feedback capture, source-level provenance, confidence routing, hardware-aware local inference, Prometheus metrics, migration utilities, and reproducible evaluation scripts.
+
+> **Paper reproduction:** every number, table and figure in the paper can be recomputed from this repository without a GPU or API key. See [paper/README.md](paper/README.md).
 
 ---
 
@@ -185,6 +187,11 @@ Agentic-Knowledge-Graph/
 |   |-- results/                    # Evaluation artifacts
 |   |-- gold_set.json               # Human-authored evaluation truth
 |   `-- run_*.py                    # Evaluation runners
+|-- finetune/                      # QLoRA citation adapter: data builders, training, evaluation
+|-- paper/
+|   |-- scripts/                    # Recompute every paper table and figure
+|   |-- outputs/                    # Saved script outputs
+|   `-- figs/                       # Regenerated figures
 |-- frontend/
 |   |-- src/                        # React application
 |   |-- package.json
@@ -621,6 +628,33 @@ This separation preserves auditability and makes the data suitable for later pre
 
 ## Evaluation and results
 
+The results reported in the paper (the 50-question Benchmark A and the 100-question Benchmark B) are in `eval/results/accuracy/three_model_50/` and `eval/results/accuracy/four_model_100/`. [paper/README.md](paper/README.md) maps every table and figure to its data file and script.
+
+### Results reported in the paper
+
+Benchmark A: 50 questions, live retrieval from the stored graph (`eval/results/accuracy/three_model_50/`).
+
+| Configuration | Accuracy | Public (30) | KG questions (20) | Recall@20 | Valid citation | Strict grounded |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw 3B (no retrieval) | 27/50 (54%) | 19/30 | 8/20 | – | – | – |
+| 3B + KG | 37/50 (74%) | 17/30 | 20/20 | 35/50 (70%) | 18/50 (36%) | 17/50 (34%) |
+| Cloud gpt-oss-120b | 39/50 (78%) | 26/30 | 13/20 | – | – | – |
+
+Benchmark B: 100 evidence-conditioned questions from SQuAD 2.0, HotpotQA and HaluEval (`eval/results/accuracy/four_model_100/`), scored by concept containment.
+
+| Configuration | Correct (of 100) | Valid citation | Strict grounded | Correct refusals (of 11) |
+|---|---:|---:|---:|---:|
+| Raw 3B (question only) | 11 | – | – | 0 |
+| Cloud gpt-oss-120b (question only) | 22 | – | – | 0 |
+| 3B + evidence | 79 | 0 | 2 | 2 |
+| 3B + evidence + citation adapter | 79 | 87 | 79 | 10 |
+
+Recompute both tables with `python paper/scripts/benchmark_a_stats.py` and `python paper/scripts/score_benchmark_b.py eval/results/accuracy/four_model_100/results.json eval/results/accuracy/four_model_100/test_100.jsonl`.
+
+### Earlier evaluations
+
+The sections below describe earlier evaluations kept for reference; they are not used in the paper and some use different models or metrics.
+
 The repository includes evaluations for:
 
 - Three-model answer comparison.
@@ -631,7 +665,7 @@ The repository includes evaluations for:
 - Quantization quality delta.
 - Generated-code execution pass rate.
 
-### 30-question comparison
+### 30-question comparison (earlier run)
 
 The normalized expected-answer benchmark currently reports:
 

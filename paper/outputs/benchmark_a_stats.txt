@@ -1,0 +1,29 @@
+== Table 3: accuracy (Wilson 95% CI) ==
+Raw 3B (no RAG)    27/50 (54%)  CI 40.4-67.0
+3B + KG            37/50 (74%)  CI 60.4-84.1
+Cloud 120B         39/50 (78%)  CI 64.8-87.2
+
+== Table 4: correct by question type ==
+Raw 3B (no RAG)    public 19/30, kg-private 1/8, kg-fact 7/12, KG 8/20
+3B + KG            public 17/30, kg-private 8/8, kg-fact 12/12, KG 20/20
+Cloud 120B         public 26/30, kg-private 3/8, kg-fact 10/12, KG 13/20
+
+== Table 5: retrieval, citation, strict grounding (3B + KG) ==
+public      recall@20 16/30  valid cit 6/30  strict 6/30
+kg-private  recall@20 8/8  valid cit 3/8  strict 3/8
+kg-fact     recall@20 11/12  valid cit 9/12  strict 8/12
+all         recall@20 35/50  valid cit 18/50  strict 17/50
+
+== McNemar (exact, two-sided): only-A / only-B / p ==
+kg_3b vs raw_3b: 19 / 9 / p=0.087
+kg_3b vs cloud_120b: 9 / 11 / p=0.824
+cloud_120b vs raw_3b: 15 / 3 / p=0.008
+kg_3b vs raw_3b on KG (20): 12 / 0 / p=0.0005
+kg_3b vs raw_3b on public (30): 7 / 9 / p=0.8036
+
+== Table 8: latency (s), P95 = numpy linear percentile ==
+Raw 3B (no RAG)    mean 1.45  median 1.40  P95 2.52
+3B + KG            mean 3.59  median 2.72  P95 7.69
+Cloud 120B         mean 0.58  median 0.54  P95 0.83
+
+wrote paper/figs/fig_accuracy.png and fig_grounding.png

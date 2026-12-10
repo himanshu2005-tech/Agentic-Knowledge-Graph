@@ -1,5 +1,7 @@
 # 30-question model comparison
 
+> **Note:** results in this file come from an earlier run or use a different metric than the paper. For the numbers reported in the paper, see [paper/README.md](../../paper/README.md).
+
 Charts in this directory are generated from `eval/results/accuracy/comparative_answers.csv`.
 
 The scorer lowercases each answer, removes spaces, punctuation, Markdown, and unusual Unicode spacing, then checks whether every expected answer appears in the normalized response. For the AWK question, all three expected inventor names are required.

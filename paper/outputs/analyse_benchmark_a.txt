@@ -1,0 +1,45 @@
+('kg-fact', 'expand') {'n': 2, 'recall': 2, 'kg_ok': 2, 'strict': 2}
+('kg-fact', 'local') {'n': 10, 'recall': 9, 'kg_ok': 10, 'strict': 6}
+('kg-private', 'local') {'n': 8, 'recall': 8, 'kg_ok': 8, 'strict': 3}
+('public', 'local') {'n': 30, 'recall': 16, 'kg_ok': 17, 'strict': 6}
+public conf mean 0.685 min 0.658 max 0.727
+kg-private conf mean 0.681 min 0.658 max 0.701
+kg-fact conf mean 0.656 min 0.468 max 0.735
+conf recall-hit mean 0.673 35 miss mean 0.688 15
+AUROC conf->recall 0.434
+local 48 recall 33 expand 2 recall 2
+1 raw True kg False rec False cit False local GuidoVanRossum | The question "Who invented the Python programming language?" cannot be answered based solely on the provided e
+2 raw True kg True rec True cit False local BrendanEich | Brendan Eich invented JavaScript.
+3 raw False kg True rec True cit False local AndersHejlsberg | Anders Hejlsberg developed TypeScript.
+4 raw True kg False rec False cit False local JamesGosling | Niklaus Wirth developed Pascal Language.
+5 raw True kg True rec True cit True local BjarneStroustrup | Bjarne Stroustrup invented C++. [F2]
+6 raw True kg False rec False cit False local GraydonHoare | The evidence provided does not mention anyone inventing the Rust programming language. Therefore, I cannot ans
+7 raw False kg False rec False cit False local ChrisLattner | Swift was developed by Apple Inc.
+8 raw True kg False rec False cit False local YukihiroMatsumoto | The evidence provided does not mention any individual who invented the Ruby programming language. Therefore, t
+9 raw True kg True rec True cit True local MartinOdersky | Martin Odersky developed the Scala programming language. [F12]
+10 raw True kg False rec False cit False local LarryWall | The evidence does not provide information about who developed the Perl programming language. The question cann
+11 raw False kg True rec True cit True local RobertoIerusalimschy | Roberto Ierusalimschy invented the Lua programming language. [F8]
+12 raw True kg False rec False cit False local JeffBezanson | The evidence provided does not mention any specific individual who developed the Julia programming language. T
+13 raw True kg True rec True cit True local JohnBackus | John Backus developed the Fortran programming language. [F3]
+14 raw False kg True rec True cit False local NiklausWirth | Niklaus Wirth invented Pascal.
+15 raw True kg True rec True cit False local AlainColmerauer | Robert Bernecky and Alain Colmerauer developed Prolog.
+16 raw True kg True rec True cit False local JohnMcCarthy | John McCarthy invented Lisp.
+17 raw True kg False rec False cit False local RichHickey | Martin Odersky developed Scala, which influenced Clojure.
+18 raw False kg True rec True cit True local DonSyme | Don Syme developed the F# programming language. [F9]
+19 raw True kg False rec True cit False local XavierLeroy | OCaml was developed by INRIA.
+20 raw False kg True rec True cit False local BrianFox | Brian Fox developed the Bash shell.
+21 raw False kg False rec True cit False local AlfredAho | PeterWeinberger | BrianKernighan | Peter Weibergner developed the Awk programming language.
+22 raw False kg False rec False cit False local LeeMcMahon | Ken Thompson developed Sed.
+23 raw False kg True rec True cit True local CleveMoler | Cleve Moler developed MATLAB. [F2]
+24 raw True kg True rec True cit False local GeraldJaySussman | Guy L Steele Jr and Gerald Jay Sussman developed the Scheme programming language.
+25 raw False kg False rec False cit False local EdwardHarryFriendJr | BubbleSort was not developed by any of the individuals or entities mentioned in the provided evidence. The evi
+26 raw True kg False rec True cit False local JohnVonNeumann | John Wiley developed the MergeSort algorithm.
+27 raw True kg True rec False cit False local TonyHoare | QuickSort was developed by Tony Hoare.
+28 raw False kg True rec False cit False local TimPeters | TimSort was developed by Tim Peters.
+29 raw True kg True rec False cit False local ShortestPathProblem | Dijkstra's algorithm solves the ShortestPathProblem.
+30 raw True kg True rec False cit False local MaximumFlowProblem | The Edmonds-Karp algorithm solves the Maximum Flow Problem.
+kg correct & cit invalid 19
+kg correct & recall miss 5
+no citation at all 32
+cited but invalid 0
+kg ms mean 3586.1188

@@ -11,33 +11,28 @@
   "files": [
     {
       "name": "README.md",
-      "bytes": 71340,
-      "sha256": "002663bf16faeec2b5627d7c8bab34b88a9d58f37a553d61bde30c913db2f5b8"
+      "bytes": 68801,
+      "sha256": "9ff3185542bd0d44116703b558574c76c5c9f68b46af3b436e7dd430de2a1768"
     },
     {
       "name": "results.json",
-      "bytes": 86313,
-      "sha256": "16c907624bec5d2733f3ed1e12b4907fc80a68ce47a703b7e278b7b5e6f1d9c8"
+      "bytes": 84819,
+      "sha256": "d8f383fe9ee934249631c2252fb1d41f952a6d108df41b5738e0ed1ea22d4780"
     },
     {
       "name": "answers.csv",
-      "bytes": 55200,
-      "sha256": "f5c2a96ed8968b551e6cc4cf7f17a19152b7f213bb85e32bc5c51ebb98f90ac1"
+      "bytes": 55099,
+      "sha256": "4d4fff73fbbb8a96342abdba38fd58acad04bf259bccf78055fd236ca1cfa173"
     },
     {
       "name": "test_100.jsonl",
-      "bytes": 138121,
-      "sha256": "e9598800d1cb83cfd0cdd6119bf6a49da0fa13d47e513bfcc160fcfcc4c994c8"
+      "bytes": 138021,
+      "sha256": "10aa158b35a28ada600176dd589f0d7075b98dc7a1c0cc79b41586a042506905"
     },
     {
-      "name": "run_100_question_four_model_eval.py",
+      "name": "../../../run_100_question_four_model_eval.py",
       "bytes": 9786,
       "sha256": "eacaca19122c396a0958de71e3f4b792f4869f29012947a95f88b982cc0fe3b2"
-    },
-    {
-      "name": "CLAUDE_REVIEW_INSTRUCTIONS.md",
-      "bytes": 3220,
-      "sha256": "992354e0cd76ca7ef0353d794f2ae3511704b27d2ea0b258ff8670a7d7ecee07"
     }
   ],
   "excluded": [

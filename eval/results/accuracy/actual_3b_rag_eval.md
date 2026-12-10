@@ -1,5 +1,7 @@
 # Actual 3B: raw vs RAG evaluation
 
+> **Note:** results in this file come from an earlier run or use a different metric than the paper. For the numbers reported in the paper, see [paper/README.md](../../../paper/README.md).
+
 This is a deterministic, paired evaluation of the same local model. No Groq or web expansion was used.
 
 - Questions: 8

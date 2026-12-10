@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import json
 import shutil
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
-from typing import Callable
-
 
 Triple = tuple[str, str, str, str]
 
