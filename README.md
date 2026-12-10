@@ -649,6 +649,10 @@ Benchmark B: 100 evidence-conditioned questions from SQuAD 2.0, HotpotQA and Hal
 | 3B + evidence | 79 | 0 | 2 | 2 |
 | 3B + evidence + citation adapter | 79 | 87 | 79 | 10 |
 
+![Benchmark A accuracy by question type](paper/figs/fig_accuracy.png)
+
+![Benchmark B accuracy and grounding](paper/figs/fig_benchmark_b.png)
+
 Recompute both tables with `python paper/scripts/benchmark_a_stats.py` and `python paper/scripts/score_benchmark_b.py eval/results/accuracy/four_model_100/results.json eval/results/accuracy/four_model_100/test_100.jsonl`.
 
 ### Earlier evaluations
@@ -675,7 +679,7 @@ The normalized expected-answer benchmark currently reports:
 | Raw local 3B | 18/30 | 60.0% |
 | Local 3B + knowledge graph | 19/30 | 63.3% |
 
-![Overall 30-question accuracy](eval/codex-accuracy/01_overall_accuracy.png)
+Chart: [overall 30-question accuracy](eval/codex-accuracy/01_overall_accuracy.png)
 
 Additional charts:
 
