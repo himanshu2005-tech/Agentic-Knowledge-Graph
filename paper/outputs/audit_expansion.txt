@@ -1,0 +1,8 @@
+web facts 228
+re-check grounding rule on stored excerpts: pass 210 / 228
+max authority per fact [(0.35, 110), (0.65, 29), (1.0, 89)]
+facts whose sources are all social/UGC 35
+confidence [(0.7000000000000001, 120), (0.75, 35), (0.8, 26), (None, 18), (0.8500000000000001, 16), (0.95, 8), (0.9, 5)]
+domains [('Education', 79), ('ComputerScience', 44), ('History', 24), ('Biology', 15), ('Astrophysics', 14), ('Geography', 10), ('Research', 10), ('Professional', 6), ('Mathematics', 4), ('Invention', 4)]
+distinct expansion queries 3
+excerpt len mean 1051.0884773662551 max 1204

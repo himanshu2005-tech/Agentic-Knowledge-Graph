@@ -1,0 +1,4 @@
+# Keep released benchmark files byte-identical to MANIFEST.json on every OS
+*.jsonl -text
+*.json -text
+*.csv -text

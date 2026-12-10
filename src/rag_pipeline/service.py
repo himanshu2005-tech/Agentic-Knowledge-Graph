@@ -4,8 +4,8 @@ import json
 import logging
 import re
 import threading
-from datetime import datetime, timezone
 from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -353,7 +353,7 @@ class RAGService:
         nodes: dict[str, dict] = {}
         edges = []
         for fact in facts:
-            for entity, role in ((fact.subject, "subject"), (fact.object, "object")):
+            for entity, _role in ((fact.subject, "subject"), (fact.object, "object")):
                 key = entity.strip().lower()
                 node = nodes.setdefault(key, {
                     "id": key, "label": entity, "domains": set(), "degree": 0,
@@ -411,7 +411,7 @@ class RAGService:
                 "language": file_language,
                 "extension": path.suffix.lower(),
                 "size": stat.st_size,
-                "modified_at": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
+                "modified_at": datetime.fromtimestamp(stat.st_mtime, UTC).isoformat(),
             })
         files.sort(key=lambda item: (item["language"], item["name"].lower()))
         total = len(files)

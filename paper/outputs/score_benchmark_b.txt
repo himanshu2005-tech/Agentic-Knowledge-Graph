@@ -1,0 +1,37 @@
+raw_3b {'n': 100, 'correct': 11, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    extractive_answer {'n': 36, 'correct': 5, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    grounded_qa {'n': 28, 'correct': 5, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    multi_hop {'n': 25, 'correct': 1, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    unanswerable {'n': 11, 'correct': 0, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+raw_3b_kg {'n': 100, 'correct': 79, 'cited': 0, 'valid_cit': 0, 'strict': 2, 'empty': 0, 'refused': 3, 'refused_correct': 2, 'false_ref': 1}
+    extractive_answer {'n': 36, 'correct': 33, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 1, 'refused_correct': 0, 'false_ref': 1}
+    grounded_qa {'n': 28, 'correct': 26, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    multi_hop {'n': 25, 'correct': 18, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    unanswerable {'n': 11, 'correct': 2, 'cited': 0, 'valid_cit': 0, 'strict': 2, 'empty': 0, 'refused': 2, 'refused_correct': 2, 'false_ref': 0}
+fine_tuned_3b_kg {'n': 100, 'correct': 79, 'cited': 87, 'valid_cit': 87, 'strict': 79, 'empty': 0, 'refused': 13, 'refused_correct': 10, 'false_ref': 3}
+    extractive_answer {'n': 36, 'correct': 27, 'cited': 34, 'valid_cit': 34, 'strict': 27, 'empty': 0, 'refused': 2, 'refused_correct': 0, 'false_ref': 2}
+    grounded_qa {'n': 28, 'correct': 24, 'cited': 27, 'valid_cit': 27, 'strict': 24, 'empty': 0, 'refused': 1, 'refused_correct': 0, 'false_ref': 1}
+    multi_hop {'n': 25, 'correct': 18, 'cited': 25, 'valid_cit': 25, 'strict': 18, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    unanswerable {'n': 11, 'correct': 10, 'cited': 1, 'valid_cit': 1, 'strict': 10, 'empty': 0, 'refused': 10, 'refused_correct': 10, 'false_ref': 0}
+cloud_120b {'n': 100, 'correct': 22, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 11, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    extractive_answer {'n': 36, 'correct': 9, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 1, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    grounded_qa {'n': 28, 'correct': 9, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 5, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    multi_hop {'n': 25, 'correct': 4, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 5, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+    unanswerable {'n': 11, 'correct': 0, 'cited': 0, 'valid_cit': 0, 'strict': 0, 'empty': 0, 'refused': 0, 'refused_correct': 0, 'false_ref': 0}
+raw_3b_kg valid cit on answerable 0 89
+fine_tuned_3b_kg valid cit on answerable 86 89
+raw_3b_kg raw_3b (68, 0, 0.0)
+fine_tuned_3b_kg raw_3b_kg (13, 13, 1)
+raw_3b_kg cloud_120b (58, 1, 0.0)
+cloud_120b raw_3b (12, 1, 0.0034)
+---cited precision
+fine_tuned_3b_kg cited 87 correct among cited 69
+uncited 13 correct 10 [('extractive_answer', 'I do not have enough verified evidence to answer.'), ('grounded_qa', 'I do not have enough verified evidence to answer.'), ('extractive_answer', 'I do not have enough verified evidence to answer.')]
+  W extractive_answer |exp: rock music. [F1] |got: rock. [F1]
+  W grounded_qa |exp: Del Lord. [F1] |got: Wang Xiaoshuai. [F1]
+  W multi_hop |exp: 46 countries. [F1] [F2] |got: 46. [F1] [F2]
+  W extractive_answer |exp: FBR Capital Markets. [F1] |got: Commentators. [F1]
+  W multi_hop |exp: Vermeer works (including "The Milkmaid". [F1] [F2] |got: The Milkmaid. [F1] [F2]
+  W extractive_answer |exp: the concept of boundaries. [F1] |got: boundaries. [F1]
+  W multi_hop |exp: Tumi Holdings, Inc. [F1] [F2] |got: Tumi. [F1] [F2]
+  W multi_hop |exp: Tropicana Atlantic City. [F1] [F2] |got: Mandalay Bay Resort. [F1] [F2]

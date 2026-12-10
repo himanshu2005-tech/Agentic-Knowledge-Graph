@@ -1,6 +1,6 @@
 # Local 3B evidence-grounding fine-tune
 
-This directory builds an auditable instruction dataset and trains a QLoRA adapter for the local Qwen2.5-Coder-3B-Instruct checkpoint.
+This directory builds an auditable instruction dataset and trains a QLoRA adapter for the local Qwen2.5-3B checkpoint.
 
 The dataset teaches evidence-only answering, entity isolation, readable profile formatting, citations, and refusal when evidence is insufficient. Real-world examples are included only when the graph fact has retained source provenance. Synthetic examples teach behavior without adding real-world claims.
 
